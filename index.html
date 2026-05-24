@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Naira to Africa | Earn Tasks & Get Paid</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Main App Wrapper */
+        .app-wrapper {
+            max-width: 450px;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        /* ========== AUTH CONTAINER ========== */
+        .auth-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px 25px;
+            overflow-y: auto;
+        }
+
+        .logo-center {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            color: white;
+            animation: swipeMove 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 5px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        @keyframes swipeMove {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .app-title-large {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-top: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 60px;
+            padding: 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: white;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active-form {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: scale(1.01);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            color: white;
+        }
+
+        .privacy-link {
+            text-decoration: underline;
+            cursor: pointer;
+            color: #ffd966;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .auth-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .forgot-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* ========== LOADING OVERLAY ========== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #ffd966;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* ========== DASHBOARD ========== */
+        .dashboard-container {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+            flex-shrink: 0;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .top-bar-dash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-icon {
+            position: relative;
+            font-size: 24px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .notification-icon:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            display: none;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .logo-dash {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .settings-icon-dash {
+            font-size: 22px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .wallet-card {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .wallet-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .wallet-amount {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(180deg);
+        }
+
+        /* Scrollable Content */
+        .dashboard-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        /* Section Header with Refresh */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .section-refresh {
+            background: #e2e8f0;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .section-refresh:hover {
+            background: #cbd5e1;
+            transform: rotate(180deg);
+        }
+
+        /* Ad Placeholder */
+        .ad-container {
+            background: #f1f5f9;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .ad-label {
+            font-size: 9px;
+            color: #94a3b8;
+            padding: 6px;
+            text-align: center;
+            background: #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+
+        .ad-content {
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Swipe Card */
+        .swipe-card {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 25px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .swipe-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .swipe-card button {
+            background: white;
+            color: #d97706;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .swipe-card button:hover {
+            transform: scale(1.03);
+        }
+
+        .rotating-notification {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            padding: 12px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #3730a3;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .announcement {
+            background: #fef3c7;
+            padding: 12px 16px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #92400e;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Menu Grid - Professional Cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 18px 12px;
+            border-radius: 24px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .menu-item span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .three-dots {
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 6px;
+            cursor: pointer;
+            padding: 12px;
+            margin: 10px 0;
+            background: #e2e8f0;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .three-dots:hover {
+            background: #cbd5e1;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
+            text-align: center;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 11px;
+            padding: 8px 12px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            background: rgba(102,126,234,0.1);
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active-section {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            font-size: 9px;
+            color: #94a3b8;
+            padding: 15px;
+            margin-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* VIP Cards */
+        .vip-card {
+            border-radius: 24px;
+            padding: 20px;
+            margin: 12px 0;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .vip-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .vip-nuclear { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .vip-vip1 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .vip-vip2 { background: linear-gradient(135deg, #eab308, #ca8a04); }
+        .vip-vip3 { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .vip-vip4 { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .vip-vip5 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+
+        .vip-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .vip-card button {
+            background: white;
+            color: #333;
+            margin-top: 12px;
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .vip-card button:hover {
+            transform: scale(1.02);
+        }
+
+        /* Task Card */
+        .task-card {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .task-card h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: #e2e8f0;
+            transform: scale(1.02);
+        }
+
+        .perform-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 12px;
+            border-radius: 40px;
+            border: none;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .perform-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .timer {
+            font-size: 1.3rem;
+            text-align: center;
+            color: #667eea;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .no-tasks {
+            text-align: center;
+            padding: 50px 20px;
+            color: #94a3b8;
+        }
+
+        /* History Cards */
+        .history-card-correct {
+            background: #dcfce7;
+            border-left: 4px solid #22c55e;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 16px;
+        }
+
+        .history-card-incorrect {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 16px;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 28px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-email {
+            font-size: 1.1rem;
+            font-weight: 500;
+            word-break: break-all;
+            opacity: 0.9;
+        }
+
+        .profile-vip {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .profile-wallet {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .profile-card h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .profile-card p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .signout-btn {
+            background: #ef4444;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .signout-btn:hover {
+            background: #dc2626;
+            transform: scale(1.02);
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 24px;
+            margin: 12px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .withdraw-item {
+            background: #f1f5f9;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 20px;
+        }
+
+        .status-pending { color: #f59e0b; font-weight: 700; }
+        .status-approved { color: #22c55e; font-weight: 700; }
+
+        /* Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .modal-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-header span {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Interstitial Ad */
+        .interstitial-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .interstitial-timer {
+            color: white;
+            font-size: 2rem;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 1500;
+            animation: fadeOut 2s ease;
+            font-weight: 500;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        .support-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 15px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .support-btn:hover {
+            transform: scale(1.05);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .upgrade-prompt {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- AUTH SECTION -->
+    <div id="authContainer" class="auth-container">
+        <div class="logo-center">
+            <i class="fas fa-dollar-sign logo-icon"></i>
+            <i class="fas fa-eagle logo-icon" style="animation-delay: 0.2s;"></i>
+            <h1 class="app-title-large">Naira to Africa</h1>
+            <p style="color: rgba(255,255,255,0.9); margin-top: 8px;">Earn tasks • Get paid instantly</p>
+        </div>
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="loginTabBtn">🔐 Login</button>
+            <button class="auth-tab" id="registerTabBtn">📝 Register</button>
+        </div>
+        <div id="loginForm" class="auth-form active-form">
+            <input type="email" id="loginEmail" class="auth-input" placeholder="Email address" autocomplete="email">
+            <input type="password" id="loginPassword" class="auth-input" placeholder="Password" autocomplete="current-password">
+            <button id="doLoginBtn" class="auth-btn">Login →</button>
+            <button id="forgotPasswordBtn" class="auth-btn forgot-btn">Forgot Password?</button>
+        </div>
+        <div id="registerForm" class="auth-form">
+            <input type="email" id="regEmail" class="auth-input" placeholder="Email address">
+            <input type="password" id="regPassword" class="auth-input" placeholder="Password">
+            <input type="password" id="regConfirmPassword" class="auth-input" placeholder="Confirm Password">
+            <input type="text" id="regReferral" class="auth-input" placeholder="Referral Code (optional)">
+            <div class="checkbox-row">
+                <input type="checkbox" id="privacyCheckbox">
+                <label>I agree to the <span id="privacyLink" class="privacy-link">Privacy Policy</span></label>
+            </div>
+            <button id="doRegisterBtn" class="auth-btn">Create Account →</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardContainer" class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="top-bar-dash">
+                <button class="notification-icon" id="notificationIcon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+                <div class="logo-dash"><i class="fas fa-dollar-sign"></i> <i class="fas fa-eagle"></i> Naira to Africa</div>
+                <button class="settings-icon-dash" id="settingsBtnDash"><i class="fas fa-cog"></i></button>
+            </div>
+            <div class="wallet-card">
+                <div>
+                    <div class="wallet-label">💰 My Wallet</div>
+                    <div class="wallet-amount" id="walletAmountDash">₦0</div>
+                </div>
+                <button class="refresh-btn" id="refreshWalletBtnDash"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+        <div class="dashboard-scroll" id="dashboardScroll">
+            <!-- TOP BANNER AD PLACEHOLDER -->
+            <div id="topAdContainer" class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div id="topAdContent" class="ad-content"></div>
+            </div>
+
+            <div class="swipe-card" id="swipeCard">
+                <h3>💰 Naira to Africa</h3>
+                <p>The best place to earn</p>
+                <button id="swipeJoinBtn">Join Now →</button>
+            </div>
+            <div class="rotating-notification" id="rotatingNotif">🎉🏆 Welcome to Naira to Africa! 🏆🎉</div>
+            <div class="announcement">🚀 NEW FUNCTION UPGRADE • ACCOUNT BINDING RESTRICTIONS LIFTED! 🚀</div>
+            <div class="action-buttons">
+                <button class="action-btn" id="rechargeBtnDash"><i class="fas fa-plus-circle"></i> Recharge</button>
+                <button class="action-btn" id="withdrawBtnDash"><i class="fas fa-money-bill-wave"></i> Withdrawal</button>
+            </div>
+
+            <!-- SINGLE MENU GRID -->
+            <div class="menu-grid" id="homeMenuGrid">
+                <div class="menu-item" data-menu="company"><i class="fas fa-building"></i><span>Company Profile</span></div>
+                <div class="menu-item" data-menu="dailypost"><i class="fas fa-newspaper"></i><span>Daily Post</span></div>
+                <div class="menu-item" data-menu="survey"><i class="fas fa-clipboard-list"></i><span>Survey</span></div>
+                <div class="menu-item" data-menu="help"><i class="fas fa-headset"></i><span>Help Center</span></div>
+                <div class="menu-item" data-menu="referral"><i class="fas fa-users"></i><span>Invite Newcomers</span></div>
+                <div class="menu-item" data-menu="wealth"><i class="fas fa-tasks"></i><span>Wealth Center</span></div>
+                <div class="menu-item" data-menu="surprise"><i class="fas fa-gift"></i><span>Surprise Code</span></div>
+                <div class="menu-item" data-menu="odd"><i class="fas fa-star-of-life"></i><span>Odd Tasks</span></div>
+            </div>
+
+            <div class="three-dots" id="adminThreeDots">•••</div>
+            
+            <!-- Section Containers -->
+            <div id="homeSection" class="section active-section"></div>
+            <div id="taskSection" class="section">
+                <div class="section-header">
+                    <h3>📋 Available Tasks</h3>
+                    <button class="section-refresh" id="refreshTasksBtn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div id="tasksList"></div>
+            </div>
+            <div id="vipSection" class="section">
+                <div class="section-header">
+                    <h3>👑 VIP Membership</h3>
+                    <button class="section-refresh" id="refreshVipBtn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div id="vipList"></div>
+            </div>
+            <div id="profitSection" class="section">
+                <div class="section-header">
+                    <h3>📊 Profit Statistics</h3>
+                    <button class="section-refresh" id="refreshProfitBtn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div id="profitStats"></div>
+            </div>
+            <div id="mySection" class="section">
+                <div class="section-header">
+                    <h3>👤 My Account</h3>
+                    <button class="section-refresh" id="refreshMyBtn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div id="myAccount"></div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="app-footer">
+                © Henry Global Tech Industry 2026. All Rights Reserved.
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <button class="nav-item active" data-tab="home"><i class="fas fa-home"></i><span>Home</span></button>
+            <button class="nav-item" data-tab="task"><i class="fas fa-tasks"></i><span>Task</span></button>
+            <button class="nav-item" data-tab="vip"><i class="fas fa-crown"></i><span>VIP</span></button>
+            <button class="nav-item" data-tab="profit"><i class="fas fa-chart-line"></i><span>Profit</span></button>
+            <button class="nav-item" data-tab="my"><i class="fas fa-user"></i><span>My</span></button>
+        </div>
+    </div>
+</div>
+
+<div class="support-btn" id="supportBtn"><i class="fab fa-whatsapp"></i></div>
+<div id="loadingOverlay" class="loading-overlay"><div class="spinner"></div><div class="loading-text" id="loadingText">Processing...</div></div>
+<div id="fullscreenModal" class="fullscreen-modal">
+    <div class="modal-header">
+        <button id="closeModalBtn"><i class="fas fa-arrow-left"></i> Back</button>
+        <span id="modalTitle">Modal</span>
+        <button id="closeModalXBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- Interstitial Ad Overlay -->
+<div id="interstitialOverlay" class="interstitial-overlay">
+    <div id="interstitialAdContainer" class="ad-container" style="width: 90%; max-width: 350px; background: transparent; border: none;">
+        <div class="ad-label" style="color: white;">Advertisement</div>
+        <div id="interstitialAdContent" class="ad-content" style="min-height: 250px;"></div>
+    </div>
+    <div class="interstitial-timer" id="interstitialTimer">10</div>
+</div>
+
+<script type="module">
+    // Firebase Imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, addDoc, query, where, increment, Timestamp, onSnapshot, deleteDoc, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    // Firebase Configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyA60A4Mc7OLeTLVEqBcxOj9DskhhUnA8Qk",
+        authDomain: "nairatoafrica.firebaseapp.com",
+        projectId: "nairatoafrica",
+        storageBucket: "nairatoafrica.firebasestorage.app",
+        messagingSenderId: "279123722728",
+        appId: "1:279123722728:web:6d17c4ab73bbf2bf27e45d"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    console.log("Firebase initialized successfully");
+
+    // Global Variables
+    let currentUser = null;
+    let userData = null;
+    let completedTasks = new Set();
+    let completedOddTasks = new Set();
+    let unsubscribeTasks = null;
+    let unsubscribeNotifications = null;
+    let unsubscribeOddTasks = null;
+    let unsubscribeUpdates = null;
+    let interstitialAdShown = false;
+    let lastNavigationTime = Date.now();
+    let interstitialTimerInterval = null;
+
+    // Helper Functions
+    function escapeHtml(text) {
+        if (!text) return "";
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showLoading(msg) {
+        document.getElementById('loadingText').innerText = msg || 'Processing...';
+        document.getElementById('loadingOverlay').style.display = 'flex';
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').style.display = 'none';
+    }
+
+    function showModal(title, html) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerHTML = html;
+        document.getElementById('fullscreenModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('fullscreenModal').style.display = 'none';
+    }
+
+    function showToast(msg) {
+        let t = document.createElement('div');
+        t.className = 'toast';
+        t.innerText = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.remove(); }, 2000);
+    }
+
+    // Force Ad Inside Placeholder
+    function loadAdInContainer(containerId, zoneId, scriptUrl) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        try {
+            const script = document.createElement('script');
+            script.innerHTML = `(function(s){s.dataset.zone='${zoneId}',s.src='${scriptUrl}'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`;
+            script.async = true;
+            container.appendChild(script);
+        } catch(e) { console.log("Ad load error:", e); }
+    }
+
+    // Load all ads
+    setTimeout(() => {
+        loadAdInContainer('topAdContent', '10730342', 'https://nap5k.com/tag.min.js');
+    }, 1000);
+
+    // Interstitial Ad Function
+    function showInterstitialAd() {
+        if (interstitialAdShown) return;
+        const now = Date.now();
+        if (now - lastNavigationTime < 55000) return;
+        
+        interstitialAdShown = true;
+        lastNavigationTime = now;
+        
+        const overlay = document.getElementById('interstitialOverlay');
+        const timerDiv = document.getElementById('interstitialTimer');
+        
+        // Load ad inside interstitial container
+        loadAdInContainer('interstitialAdContent', '10673616', 'https://n6wxm.com/vignette.min.js');
+        
+        overlay.style.display = 'flex';
+        
+        let timeLeft = 10;
+        timerDiv.innerText = timeLeft;
+        
+        if (interstitialTimerInterval) clearInterval(interstitialTimerInterval);
+        interstitialTimerInterval = setInterval(() => {
+            timeLeft--;
+            timerDiv.innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(interstitialTimerInterval);
+                overlay.style.display = 'none';
+                setTimeout(() => { interstitialAdShown = false; }, 30000);
+            }
+        }, 1000);
+    }
+
+    function onUserNavigate() {
+        showInterstitialAd();
+    }
+
+    // Close modal buttons
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalXBtn').addEventListener('click', closeModal);
+
+    // Tab switching
+    document.getElementById('loginTabBtn').addEventListener('click', function() {
+        document.getElementById('loginTabBtn').classList.add('active');
+        document.getElementById('registerTabBtn').classList.remove('active');
+        document.getElementById('loginForm').classList.add('active-form');
+        document.getElementById('registerForm').classList.remove('active-form');
+    });
+
+    document.getElementById('registerTabBtn').addEventListener('click', function() {
+        document.getElementById('registerTabBtn').classList.add('active');
+        document.getElementById('loginTabBtn').classList.remove('active');
+        document.getElementById('registerForm').classList.add('active-form');
+        document.getElementById('loginForm').classList.remove('active-form');
+    });
+
+    // Privacy Policy
+    document.getElementById('privacyLink').addEventListener('click', function() {
+        showModal('Privacy Policy', '<h3>Privacy Policy</h3><p>Naira to Africa protects your privacy. We collect email, transaction history, and task data. We do not share your information.</p><p>Contact: WhatsApp 09118310148</p>');
+        onUserNavigate();
+    });
+
+    // REGISTER
+    async function handleRegister() {
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const confirm = document.getElementById('regConfirmPassword').value;
+        const referral = document.getElementById('regReferral').value;
+        const privacyChecked = document.getElementById('privacyCheckbox').checked;
+
+        if (!email) { alert('Email required'); return; }
+        if (!password) { alert('Password required'); return; }
+        if (password !== confirm) { alert('Passwords do not match'); return; }
+        if (password.length < 6) { alert('Password must be 6+ characters'); return; }
+        if (!privacyChecked) { alert('Agree to Privacy Policy'); return; }
+
+        showLoading('Creating account...');
+        try {
+            const userCred = await createUserWithEmailAndPassword(auth, email, password);
+            await sendEmailVerification(userCred.user);
+            const referralId = Math.floor(Math.random() * 1000000);
+            await setDoc(doc(db, 'users', userCred.user.uid), {
+                email: email,
+                wallet: 0,
+                vip: 'nuclear',
+                referralId: referralId,
+                referredBy: referral || null,
+                createdAt: new Date(),
+                lastLoginBonus: null,
+                completedTasks: [],
+                completedOddTasks: [],
+                surveyCount: 0,
+                lastSurveyDate: null
+            });
+            hideLoading();
+            alert('Verification email sent! Please verify your email, then login.');
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            document.getElementById('regReferral').value = '';
+            document.getElementById('privacyCheckbox').checked = false;
+        } catch (error) {
+            hideLoading();
+            alert('Error: ' + error.message);
+        }
+    }
+
+    // LOGIN
+    async function handleLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        if (!email || !password) { alert('Email and password required'); return; }
+        
+        localStorage.setItem('savedEmail', email);
+        
+        showLoading('Logging in...');
+        try {
+            const userCred = await signInWithEmailAndPassword(auth, email, password);
+            if (!userCred.user.emailVerified) {
+                hideLoading();
+                alert('Please verify your email first.');
+                return;
+            }
+            currentUser = userCred.user;
+            const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+            if (!userDoc.exists()) {
+                const referralId = Math.floor(Math.random() * 1000000);
+                await setDoc(doc(db, 'users', currentUser.uid), {
+                    email: email,
+                    wallet: 0,
+                    vip: 'nuclear',
+                    referralId: referralId,
+                    referredBy: null,
+                    createdAt: new Date(),
+                    lastLoginBonus: null,
+                    completedTasks: [],
+                    completedOddTasks: [],
+                    surveyCount: 0,
+                    lastSurveyDate: null
+                });
+            }
+            await loadUserData();
+            await checkDailyBonus();
+            await checkSurveyReset();
+            hideLoading();
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('dashboardContainer').style.display = 'flex';
+            await loadDashboard();
+            startNotificationListener();
+            startTaskListener();
+            startOddTaskListener();
+            startUpdatesListener();
+            showToast('Welcome back!');
+        } catch (error) {
+            hideLoading();
+            alert('Login failed: ' + error.message);
+        }
+    }
+
+    document.getElementById('forgotPasswordBtn').addEventListener('click', async function() {
+        const email = prompt('Enter your email:');
+        if (email) {
+            try {
+                await sendPasswordResetEmail(auth, email);
+                alert('Reset email sent!');
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+        onUserNavigate();
+    });
+
+    document.getElementById('doRegisterBtn').addEventListener('click', handleRegister);
+    document.getElementById('doLoginBtn').addEventListener('click', handleLogin);
+
+    const savedEmail = localStorage.getItem('savedEmail');
+    if (savedEmail) {
+        setTimeout(() => {
+            const emailInput = document.getElementById('loginEmail');
+            if (emailInput) emailInput.value = savedEmail;
+        }, 100);
+    }
+
+    async function loadUserData() {
+        if (!currentUser) return;
+        const docRef = doc(db, 'users', currentUser.uid);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+            userData = docSnap.data();
+            document.getElementById('walletAmountDash').innerText = '₦' + (userData.wallet || 0);
+            if (userData.completedTasks) completedTasks = new Set(userData.completedTasks);
+            if (userData.completedOddTasks) completedOddTasks = new Set(userData.completedOddTasks);
+        }
+    }
+
+    async function checkDailyBonus() {
+        if (!currentUser || !userData) return;
+        const today = new Date().toDateString();
+        if (userData.lastLoginBonus !== today) {
+            await updateDoc(doc(db, 'users', currentUser.uid), {
+                wallet: increment(10),
+                lastLoginBonus: today
+            });
+            showToast('🎉 Daily login bonus: ₦10 added!');
+            await loadUserData();
+        }
+    }
+
+    async function checkSurveyReset() {
+        if (!currentUser || !userData) return;
+        const today = new Date().toDateString();
+        if (userData.lastSurveyDate !== today) {
+            await updateDoc(doc(db, 'users', currentUser.uid), {
+                surveyCount: 0,
+                lastSurveyDate: today
+            });
+        }
+    }
+
+    // Notification Listener
+    function startNotificationListener() {
+        if (unsubscribeNotifications) unsubscribeNotifications();
+        const notificationsRef = collection(db, 'notifications');
+        const q = query(notificationsRef, where('userId', '==', currentUser.uid), where('read', '==', false));
+        unsubscribeNotifications = onSnapshot(q, function(snapshot) {
+            const count = snapshot.size;
+            const badge = document.getElementById('notificationBadge');
+            if (count > 0) {
+                badge.style.display = 'inline-block';
+                badge.innerText = count > 9 ? '9+' : count;
+            } else {
+                badge.style.display = 'none';
+            }
+        });
+    }
+
+    // Task Listener
+    function startTaskListener() {
+        if (unsubscribeTasks) unsubscribeTasks();
+        const tasksRef = collection(db, 'tasks');
+        unsubscribeTasks = onSnapshot(tasksRef, function() {
+            if (document.querySelector('.nav-item.active') && document.querySelector('.nav-item.active').getAttribute('data-tab') === 'task') {
+                loadTasks();
+            }
+        });
+    }
+
+    function startOddTaskListener() {
+        if (unsubscribeOddTasks) unsubscribeOddTasks();
+        const oddTasksRef = collection(db, 'oddTasks');
+        unsubscribeOddTasks = onSnapshot(oddTasksRef, function() {
+            // Odd tasks updated
+        });
+    }
+
+    function startUpdatesListener() {
+        if (unsubscribeUpdates) unsubscribeUpdates();
+        const updatesRef = collection(db, 'updates');
+        unsubscribeUpdates = onSnapshot(updatesRef, function() {
+            // Updates updated
+        });
+    }
+
+    // Refresh functions for each section
+    async function refreshHome() {
+        showToast('Refreshing Home...');
+        await loadUserData();
+        document.getElementById('homeSection').innerHTML = '';
+        showToast('Home refreshed!');
+    }
+
+    async function refreshTasks() {
+        showToast('Refreshing tasks...');
+        await loadTasks();
+        showToast('Tasks refreshed!');
+    }
+
+    async function refreshVip() {
+        showToast('Refreshing VIP...');
+        await loadVIP();
+        showToast('VIP refreshed!');
+    }
+
+    async function refreshProfit() {
+        showToast('Refreshing profit...');
+        await loadUserData();
+        document.getElementById('profitStats').innerHTML = '<div class="stat-card"><h3>Total Earnings</h3><p style="font-size:28px; font-weight:bold;">₦' + (userData?.wallet || 0) + '</p><p>VIP: ' + (userData?.vip || 'Nuclear') + '</p></div>';
+        showToast('Profit refreshed!');
+    }
+
+    async function refreshMy() {
+        showToast('Refreshing profile...');
+        await loadUserData();
+        await loadMyProfile();
+        showToast('Profile refreshed!');
+    }
+
+    // Load Regular Tasks
+    async function loadTasks() {
+        try {
+            const tasksSnapshot = await getDocs(collection(db, 'tasks'));
+            let html = '';
+            let hasTasks = false;
+            
+            tasksSnapshot.forEach(function(doc) {
+                const task = doc.data();
+                const taskId = doc.id;
+                const vipLevel = task.vipLevel || "All";
+                
+                const isForAllUsers = (vipLevel === "All");
+                const isForUserVip = (userData && vipLevel === userData.vip);
+                
+                if ((isForAllUsers || isForUserVip) && !completedTasks.has(taskId)) {
+                    hasTasks = true;
+                    html += '<div class="task-card" data-task-id="' + taskId + '" data-title="' + escapeHtml(task.title || 'Task') + '" data-reward="' + (task.reward || 0) + '" data-option-a="' + escapeHtml(task.optionA || 'N/A') + '" data-option-b="' + escapeHtml(task.optionB || 'N/A') + '" data-option-c="' + escapeHtml(task.optionC || 'N/A') + '" data-option-d="' + escapeHtml(task.optionD || 'N/A') + '" data-correct="' + (task.correctAnswer || 'A') + '">';
+                    html += '<h4>' + escapeHtml(task.title || 'Task') + '</h4>';
+                    html += '<p>🏆 Reward: ₦' + (task.reward || 0) + '</p>';
+                    html += '<button class="perform-btn">▶ Perform Task</button>';
+                    html += '</div>';
+                }
+            });
+            
+            if (!hasTasks) {
+                html = '<div class="no-tasks"><i class="fas fa-tasks" style="font-size:48px; margin-bottom:15px;"></i><p>No tasks available</p><p>Check back later!</p></div>';
+            }
+            document.getElementById('tasksList').innerHTML = html;
+            
+            document.querySelectorAll('.perform-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const card = btn.closest('.task-card');
+                    const taskId = card.getAttribute('data-task-id');
+                    const title = card.getAttribute('data-title');
+                    const reward = card.getAttribute('data-reward');
+                    const optionA = card.getAttribute('data-option-a');
+                    const optionB = card.getAttribute('data-option-b');
+                    const optionC = card.getAttribute('data-option-c');
+                    const optionD = card.getAttribute('data-option-d');
+                    const correctAnswer = card.getAttribute('data-correct');
+                    
+                    showTaskModal(taskId, title, reward, optionA, optionB, optionC, optionD, correctAnswer);
+                    onUserNavigate();
+                });
+            });
+        } catch (error) {
+            console.error("Error loading tasks:", error);
+        }
+    }
+
+    function showTaskModal(taskId, title, reward, optA, optB, optC, optD, correctAnswer) {
+        let timeLeft = 10;
+        let timerActive = true;
+        let answered = false;
+        
+        const modalHtml = `
+            <h3>${escapeHtml(title)}</h3>
+            <p>🏆 Reward: ₦${reward}</p>
+            <div class="options-grid">
+                <button class="task-option-btn" data-answer="A">A: ${escapeHtml(optA)}</button>
+                <button class="task-option-btn" data-answer="B">B: ${escapeHtml(optB)}</button>
+                <button class="task-option-btn" data-answer="C">C: ${escapeHtml(optC)}</button>
+                <button class="task-option-btn" data-answer="D">D: ${escapeHtml(optD)}</button>
+            </div>
+            <div class="timer" id="taskTimerDisplay">⏱️ 10 seconds left</div>
+        `;
+        
+        showModal('Complete Task', modalHtml);
+        
+        const timerDisplay = document.getElementById('taskTimerDisplay');
+        const timerInterval = setInterval(function() {
+            if (!timerActive) return;
+            timeLeft--;
+            if (timerDisplay) timerDisplay.innerText = '⏱️ ' + timeLeft + ' seconds left';
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerActive = false;
+                if (!answered) {
+                    closeModal();
+                    showToast('⏰ Time expired! Task closed.');
+                }
+            }
+        }, 1000);
+        
+        document.querySelectorAll('.task-option-btn').forEach(function(btn) {
+            btn.addEventListener('click', async function() {
+                if (!timerActive || answered) return;
+                answered = true;
+                clearInterval(timerInterval);
+                
+                const selectedAnswer = btn.getAttribute('data-answer');
+                
+                if (selectedAnswer === correctAnswer) {
+                    await updateDoc(doc(db, 'users', currentUser.uid), {
+                        wallet: increment(parseInt(reward)),
+                        completedTasks: [...(userData.completedTasks || []), taskId]
+                    });
+                    await addDoc(collection(db, 'taskRecords'), {
+                        userId: currentUser.uid,
+                        taskId: taskId,
+                        title: title,
+                        reward: parseInt(reward),
+                        timestamp: Timestamp.now(),
+                        correct: true
+                    });
+                    showToast('✅ Correct! You earned ₦' + reward + '!');
+                    closeModal();
+                    await loadUserData();
+                    await loadTasks();
+                } else {
+                    await updateDoc(doc(db, 'users', currentUser.uid), {
+                        completedTasks: [...(userData.completedTasks || []), taskId]
+                    });
+                    await addDoc(collection(db, 'taskRecords'), {
+                        userId: currentUser.uid,
+                        taskId: taskId,
+                        title: title,
+                        reward: 0,
+                        timestamp: Timestamp.now(),
+                        correct: false
+                    });
+                    showToast('❌ Wrong answer! Task failed.');
+                    closeModal();
+                    await loadTasks();
+                }
+            });
+        });
+    }
+
+    // Survey Limits per VIP
+    const surveyLimits = {
+        nuclear: 2,
+        VIP1: 4,
+        VIP2: 5,
+        VIP3: 6,
+        VIP4: 7,
+        VIP5: 8
+    };
+    
+    const surveyRewards = {
+        nuclear: { reward: 30, fee: 10, userGets: 20 },
+        VIP1: { reward: 120, fee: 20, userGets: 100 },
+        VIP2: { reward: 150, fee: 15, userGets: 135 },
+        VIP3: { reward: 170, fee: 20, userGets: 150 },
+        VIP4: { reward: 200, fee: 50, userGets: 150 },
+        VIP5: { reward: 300, fee: 100, userGets: 200 }
+    };
+
+    // VIP Levels
+    const vipLevels = [
+        { name: 'Nuclear', price: 0, tasks: 5, minWithdraw: 2000, color: 'vip-nuclear' },
+        { name: 'VIP1', price: 2000, tasks: 7, minWithdraw: 3000, color: 'vip-vip1' },
+        { name: 'VIP2', price: 4000, tasks: 10, minWithdraw: 3500, color: 'vip-vip2' },
+        { name: 'VIP3', price: 6000, tasks: 15, minWithdraw: 4000, color: 'vip-vip3' },
+        { name: 'VIP4', price: 8000, tasks: 20, minWithdraw: 4500, color: 'vip-vip4' },
+        { name: 'VIP5', price: 10000, tasks: 25, minWithdraw: 5000, color: 'vip-vip5' }
+    ];
+
+    async function loadVIP() {
+        let html = '';
+        for (let i = 0; i < vipLevels.length; i++) {
+            const v = vipLevels[i];
+            const isActive = (userData && userData.vip === v.name);
+            html += '<div class="vip-card ' + v.color + '">';
+            html += '<h3>' + v.name + '</h3>';
+            html += '<p>💰 Price: ₦' + v.price + '</p>';
+            html += '<p>📋 Tasks: ' + v.tasks + '</p>';
+            html += '<p>💸 Min Withdraw: ₦' + v.minWithdraw + '</p>';
+            if (isActive) {
+                html += '<button disabled style="background:rgba(255,255,255,0.3);">✓ Active</button>';
+            } else if (v.price > 0) {
+                html += '<button class="buyVipBtn" data-vip="' + v.name + '" data-price="' + v.price + '">Buy ' + v.name + '</button>';
+            } else {
+                html += '<button disabled style="background:rgba(255,255,255,0.3);">✓ Active</button>';
+            }
+            html += '</div>';
+        }
+        document.getElementById('vipList').innerHTML = html;
+        
+        document.querySelectorAll('.buyVipBtn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const vipName = btn.getAttribute('data-vip');
+                const price = btn.getAttribute('data-price');
+                buyVIP(vipName, price);
+                onUserNavigate();
+            });
+        });
+    }
+
+    function buyVIP(vipName, price) {
+        showModal('Purchase VIP', '<p><strong>' + vipName + '</strong> - ₦' + price + '</p><p>Send payment to:</p><p><strong>HENEY KAMSI OKWUABUDIKE</strong><br>OPAY<br>9118310148</p><button id="whatsappPayBtn" style="background:#25D366; color:white; padding:12px; border:none; border-radius:30px; margin-top:15px;">Chat on WhatsApp</button>');
+        document.getElementById('whatsappPayBtn').addEventListener('click', function() {
+            window.open('https://wa.me/23409118310148', '_blank');
+        });
+        onUserNavigate();
+    }
+
+    // Withdrawal
+    async function requestWithdrawal() {
+        if (!userData) { alert('Loading...'); return; }
+        
+        if (userData.vip === 'nuclear') {
+            showModal('Upgrade Required', '<div class="upgrade-prompt"><p>🔒 You need to upgrade to VIP to withdraw funds!</p><button id="upgradeNowBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px;">Upgrade Now</button></div>');
+            document.getElementById('upgradeNowBtn')?.addEventListener('click', function() {
+                closeModal();
+                document.querySelector('[data-tab="vip"]').click();
+            });
+            onUserNavigate();
+            return;
+        }
+        
+        const amount = parseInt(prompt('Enter amount to withdraw:'));
+        if (!amount || amount < 2000) { alert('Minimum withdrawal is ₦2000'); return; }
+        const today = new Date();
+        if (today.getDay() === 0 || today.getDay() === 1) { alert('No withdrawals on Sundays/Mondays'); return; }
+        if (today.getHours() !== 15) { alert('Withdrawals only at 3:00 PM'); return; }
+        let vip = null;
+        for (let i = 0; i < vipLevels.length; i++) {
+            if (vipLevels[i].name === userData.vip) {
+                vip = vipLevels[i];
+                break;
+            }
+        }
+        if (amount < vip.minWithdraw) { alert('Min withdrawal for ' + userData.vip + ' is ₦' + vip.minWithdraw); return; }
+        let fee = amount < 5000 ? 200 : 300;
+        const receive = amount - fee;
+        if (receive > userData.wallet) { alert('Insufficient balance'); return; }
+        
+        showModal('Withdrawal', `
+            <p>💰 Enter amount: ₦${amount}</p>
+            <p>📝 Fee: ₦${fee}</p>
+            <p>💵 You receive: ₦${receive}</p>
+            <div id="withdrawAdContainer" class="ad-container" style="margin-top:15px;">
+                <div class="ad-label">Advertisement</div>
+                <div id="withdrawAdContent"></div>
+            </div>
+            <button id="confirmWithdrawBtn" style="background:#22c55e; color:white; padding:14px; border:none; border-radius:40px; margin-top:15px; width:100%;">Confirm Withdrawal</button>
+        `);
+        
+        setTimeout(() => {
+            loadAdInContainer('withdrawAdContent', '10730342', 'https://nap5k.com/tag.min.js');
+        }, 100);
+        
+        document.getElementById('confirmWithdrawBtn')?.addEventListener('click', async function() {
+            await updateDoc(doc(db, 'users', currentUser.uid), { wallet: increment(-amount) });
+            await addDoc(collection(db, 'withdrawals'), {
+                userId: currentUser.uid,
+                email: currentUser.email,
+                amount: amount,
+                fee: fee,
+                receive: receive,
+                status: 'pending',
+                createdAt: Timestamp.now()
+            });
+            alert('Withdrawal request sent! Money deducted.');
+            closeModal();
+            await loadUserData();
+        });
+        onUserNavigate();
+    }
+
+    async function loadMyProfile() {
+        document.getElementById('myAccount').innerHTML = `
+            <div class="profile-header">
+                <div class="profile-email">${currentUser?.email || 'No email'}</div>
+                <div class="profile-vip">👑 VIP: ${userData?.vip || 'Nuclear'}</div>
+                <div class="profile-wallet">₦${userData?.wallet || 0}</div>
+            </div>
+            <div class="profile-card">
+                <h3>Referral Program</h3>
+                <p>Your Referral ID: ${userData?.referralId || 'N/A'}</p>
+                <p>Referral Link: nairatoafrica.com/${userData?.referralId || 'N/A'}</p>
+                <button id="copyRefBtn" class="action-btn" style="margin-top:10px;">📋 Copy Link</button>
+            </div>
+            <div class="profile-card">
+                <h3>Withdrawal</h3>
+                <button id="withdrawMyBtn" class="action-btn">💰 Request Withdrawal</button>
+            </div>
+            <div class="profile-card">
+                <h3>Withdraw Status</h3>
+                <div id="withdrawStatusList"></div>
+            </div>
+            <button id="signOutProfileBtn" class="signout-btn">🚪 Sign Out</button>
+        `;
+        
+        document.getElementById('copyRefBtn')?.addEventListener('click', function() {
+            navigator.clipboard.writeText('nairatoafrica.com/' + userData?.referralId);
+            alert('Copied!');
+        });
+        document.getElementById('withdrawMyBtn')?.addEventListener('click', requestWithdrawal);
+        document.getElementById('signOutProfileBtn')?.addEventListener('click', async function() {
+            if (confirm('Sign out?')) {
+                if (unsubscribeTasks) unsubscribeTasks();
+                if (unsubscribeNotifications) unsubscribeNotifications();
+                if (unsubscribeOddTasks) unsubscribeOddTasks();
+                if (unsubscribeUpdates) unsubscribeUpdates();
+                await signOut(auth);
+                location.reload();
+            }
+        });
+        
+        const wSnap = await getDocs(query(collection(db, 'withdrawals'), where('userId', '==', currentUser?.uid)));
+        let wHtml = '';
+        wSnap.forEach(function(doc) {
+            const w = doc.data();
+            wHtml += '<div class="withdraw-item">💰 ₦' + w.amount + ' | Fee: ₦' + w.fee + ' | Status: <span class="status-' + w.status + '">' + w.status.toUpperCase() + '</span></div>';
+        });
+        if (wHtml === '') wHtml = '<p>No withdrawal requests yet</p>';
+        document.getElementById('withdrawStatusList').innerHTML = wHtml;
+    }
+
+    // Dashboard Load
+    async function loadDashboard() {
+        await loadUserData();
+        const activeTab = document.querySelector('.nav-item.active').getAttribute('data-tab');
+        if (activeTab === 'vip') await loadVIP();
+        if (activeTab === 'task') await loadTasks();
+        if (activeTab === 'profit') {
+            document.getElementById('profitStats').innerHTML = '<div class="stat-card"><h3>📊 Total Earnings</h3><p style="font-size:28px; font-weight:bold;">₦' + (userData?.wallet || 0) + '</p><p>👑 VIP: ' + (userData?.vip || 'Nuclear') + '</p></div>';
+        }
+        if (activeTab === 'my') await loadMyProfile();
+        if (activeTab === 'home') {
+            document.getElementById('homeSection').innerHTML = '';
+        }
+    }
+
+    // ADMIN Section with Task Scheduler and Updates
+    async function enterAdmin() {
+        const code = prompt('🔐 Enter ADMIN passcode:');
+        if (code !== '3471') { alert('❌ Wrong passcode'); return; }
+        const team = prompt('⚽ What is your favorite team?');
+        if (team && team.toLowerCase() !== 'manchester united') { alert('❌ Wrong answer. Blocked 5 minutes'); return; }
+        
+        const usersSnap = await getDocs(collection(db, 'users'));
+        let adminHtml = '<h3 style="margin-bottom:15px;">👥 User Management</h3>';
+        usersSnap.forEach(function(userDoc) {
+            adminHtml += '<div style="border-bottom:1px solid #ddd; padding:12px;">';
+            adminHtml += '<b>' + userDoc.data().email + '</b><br>';
+            adminHtml += '💰 Wallet: ₦' + userDoc.data().wallet + ' | 👑 VIP: ' + userDoc.data().vip + '<br>';
+            adminHtml += '<button class="adminUpgradeBtn" data-uid="' + userDoc.id + '" style="background:#3b82f6; color:white; padding:6px 12px; border-radius:20px; margin:5px;">⬆️ Upgrade VIP</button>';
+            adminHtml += '<button class="adminDeductBtn" data-uid="' + userDoc.id + '" style="background:#f59e0b; color:white; padding:6px 12px; border-radius:20px; margin:5px;">💸 Deduct Money</button>';
+            adminHtml += '</div>';
+        });
+        
+        // Regular Task Creator
+        adminHtml += '<h3 style="margin-top:20px;">📝 Create Regular Task</h3>';
+        adminHtml += '<input id="newTaskTitle" placeholder="Task Title">';
+        adminHtml += '<input id="newTaskReward" placeholder="Reward Amount">';
+        adminHtml += '<select id="newTaskVip"><option>All</option><option>Nuclear</option><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<input id="newTaskOptA" placeholder="Option A">';
+        adminHtml += '<input id="newTaskOptB" placeholder="Option B">';
+        adminHtml += '<input id="newTaskOptC" placeholder="Option C">';
+        adminHtml += '<input id="newTaskOptD" placeholder="Option D">';
+        adminHtml += '<select id="newTaskCorrect"><option>A</option><option>B</option><option>C</option><option>D</option></select>';
+        adminHtml += '<button id="createTaskBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">➕ Create Task</button>';
+        
+        // Odd Task Creator
+        adminHtml += '<h3 style="margin-top:20px;">⭐ Create Odd Task (VIP Only)</h3>';
+        adminHtml += '<input id="oddTaskTitle" placeholder="Task Title">';
+        adminHtml += '<input id="oddTaskDesc" placeholder="Description">';
+        adminHtml += '<input id="oddTaskLink" placeholder="URL Link">';
+        adminHtml += '<input id="oddTaskReward" placeholder="Reward Amount">';
+        adminHtml += '<input id="oddTaskCost" placeholder="Cost to Unlock">';
+        adminHtml += '<select id="oddTaskVip"><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<input id="oddTaskTimer" placeholder="Timer (seconds)" value="20">';
+        adminHtml += '<button id="createOddTaskBtn" style="background:#22c55e; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">⭐ Create Odd Task</button>';
+        
+        // Task Scheduler
+        adminHtml += '<h3 style="margin-top:20px;">⏰ Task Scheduler</h3>';
+        adminHtml += '<input id="scheduledTaskTitle" placeholder="Task Title">';
+        adminHtml += '<input id="scheduledTaskReward" placeholder="Reward Amount">';
+        adminHtml += '<select id="scheduledTaskVip"><option>All</option><option>Nuclear</option><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<input id="scheduledTaskDate" type="datetime-local" placeholder="Schedule Date">';
+        adminHtml += '<button id="scheduleTaskBtn" style="background:#f59e0b; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">📅 Schedule Task</button>';
+        
+        // Send Updates
+        adminHtml += '<h3 style="margin-top:20px;">📢 Send Update</h3>';
+        adminHtml += '<input id="updateTitle" placeholder="Update Title">';
+        adminHtml += '<textarea id="updateDescription" placeholder="Update Description" rows="3"></textarea>';
+        adminHtml += '<select id="updateTarget"><option>All</option><option>Nuclear</option><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<button id="sendUpdateBtn" style="background:#8b5cf6; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">📨 Send Update</button>';
+        
+        // Surprise Code
+        adminHtml += '<h3 style="margin-top:20px;">🎁 Upload Surprise Code</h3>';
+        adminHtml += '<input id="codePart1" placeholder="First 4 digits">';
+        adminHtml += '<input id="codePart2" placeholder="Second 4 digits">';
+        adminHtml += '<input id="codeReward" placeholder="Reward Amount">';
+        adminHtml += '<select id="codeVip"><option>All</option><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<button id="uploadCodeBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">🎁 Upload to Inbox</button>';
+        
+        // Broadcast
+        adminHtml += '<h3 style="margin-top:20px;">📡 Send Broadcast</h3>';
+        adminHtml += '<input id="broadcastTitle" placeholder="Title">';
+        adminHtml += '<textarea id="broadcastMsg" placeholder="Message" rows="3"></textarea>';
+        adminHtml += '<select id="broadcastTarget"><option>All</option><option>Nuclear</option><option>VIP1</option><option>VIP2</option><option>VIP3</option><option>VIP4</option><option>VIP5</option></select>';
+        adminHtml += '<button id="sendBroadcastBtn" style="background:#22c55e; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">📡 Send Broadcast</button>';
+        
+        showModal('ADMIN Control Panel', adminHtml);
+        
+        document.querySelectorAll('.adminUpgradeBtn').forEach(function(btn) {
+            btn.addEventListener('click', async function() {
+                const newVip = prompt('Enter VIP level (Nuclear, VIP1-VIP5)');
+                if (newVip) {
+                    await updateDoc(doc(db, 'users', btn.getAttribute('data-uid')), { vip: newVip });
+                    alert('✅ User upgraded instantly!');
+                }
+            });
+        });
+        
+        document.querySelectorAll('.adminDeductBtn').forEach(function(btn) {
+            btn.addEventListener('click', async function() {
+                const amt = parseInt(prompt('Amount to deduct:'));
+                if (amt) await updateDoc(doc(db, 'users', btn.getAttribute('data-uid')), { wallet: increment(-amt) });
+                alert('✅ Amount deducted');
+            });
+        });
+        
+        document.getElementById('createTaskBtn').addEventListener('click', async function() {
+            await addDoc(collection(db, 'tasks'), {
+                title: document.getElementById('newTaskTitle').value,
+                reward: parseInt(document.getElementById('newTaskReward').value),
+                vipLevel: document.getElementById('newTaskVip').value,
+                optionA: document.getElementById('newTaskOptA').value,
+                optionB: document.getElementById('newTaskOptB').value,
+                optionC: document.getElementById('newTaskOptC').value,
+                optionD: document.getElementById('newTaskOptD').value,
+                correctAnswer: document.getElementById('newTaskCorrect').value,
+                createdAt: Timestamp.now()
+            });
+            alert('✅ Task created!');
+            closeModal();
+        });
+        
+        document.getElementById('createOddTaskBtn').addEventListener('click', async function() {
+            await addDoc(collection(db, 'oddTasks'), {
+                title: document.getElementById('oddTaskTitle').value,
+                description: document.getElementById('oddTaskDesc').value,
+                link: document.getElementById('oddTaskLink').value,
+                reward: parseInt(document.getElementById('oddTaskReward').value),
+                cost: parseInt(document.getElementById('oddTaskCost').value),
+                vipLevel: document.getElementById('oddTaskVip').value,
+                timer: parseInt(document.getElementById('oddTaskTimer').value),
+                createdAt: Timestamp.now()
+            });
+            alert('✅ Odd Task created!');
+        });
+        
+        document.getElementById('scheduleTaskBtn').addEventListener('click', async function() {
+            const scheduleDate = new Date(document.getElementById('scheduledTaskDate').value);
+            if (isNaN(scheduleDate.getTime())) {
+                alert('Please select a valid date and time');
+                return;
+            }
+            await addDoc(collection(db, 'scheduledTasks'), {
+                title: document.getElementById('scheduledTaskTitle').value,
+                reward: parseInt(document.getElementById('scheduledTaskReward').value),
+                vipLevel: document.getElementById('scheduledTaskVip').value,
+                scheduleDate: Timestamp.fromDate(scheduleDate),
+                isPublished: false,
+                createdAt: Timestamp.now()
+            });
+            alert('✅ Task scheduled! It will be published automatically at the selected time.');
+        });
+        
+        document.getElementById('sendUpdateBtn').addEventListener('click', async function() {
+            const title = document.getElementById('updateTitle').value;
+            const description = document.getElementById('updateDescription').value;
+            const target = document.getElementById('updateTarget').value;
+            
+            const updateRef = await addDoc(collection(db, 'updates'), {
+                title: title,
+                description: description,
+                targetVip: target,
+                viewCount: 0,
+                createdAt: Timestamp.now()
+            });
+            
+            // Send notification to targeted users
+            let usersQuery;
+            if (target === 'All') {
+                usersQuery = collection(db, 'users');
+            } else {
+                usersQuery = query(collection(db, 'users'), where('vip', '==', target));
+            }
+            const usersSnap = await getDocs(usersQuery);
+            usersSnap.forEach(async function(userDoc) {
+                await addDoc(collection(db, 'notifications'), {
+                    userId: userDoc.id,
+                    title: '📢 New Update: ' + title,
+                    message: description.substring(0, 100),
+                    read: false,
+                    createdAt: Timestamp.now()
+                });
+            });
+            alert('✅ Update sent to ' + usersSnap.size + ' users!');
+        });
+        
+        document.getElementById('uploadCodeBtn').addEventListener('click', async function() {
+            const code = document.getElementById('codePart1').value + document.getElementById('codePart2').value;
+            const reward = parseInt(document.getElementById('codeReward').value);
+            const vipLevel = document.getElementById('codeVip').value;
+            
+            await addDoc(collection(db, 'surpriseCodes'), {
+                code: code,
+                reward: reward,
+                vipLevel: vipLevel,
+                used: false,
+                createdAt: Timestamp.now()
+            });
+            
+            const usersSnap = await getDocs(collection(db, 'users'));
+            usersSnap.forEach(async function(userDoc) {
+                await addDoc(collection(db, 'notifications'), {
+                    userId: userDoc.id,
+                    title: '🎁 New Surprise Code Available!',
+                    message: 'A new surprise code has been uploaded! Check the Surprise Code section.',
+                    read: false,
+                    createdAt: Timestamp.now()
+                });
+            });
+            alert('✅ Surprise code uploaded and notifications sent!');
+        });
+        
+        document.getElementById('sendBroadcastBtn').addEventListener('click', async function() {
+            const title = document.getElementById('broadcastTitle').value;
+            const msg = document.getElementById('broadcastMsg').value;
+            const target = document.getElementById('broadcastTarget').value;
+            
+            let usersQuery;
+            if (target === 'All') {
+                usersQuery = collection(db, 'users');
+            } else {
+                usersQuery = query(collection(db, 'users'), where('vip', '==', target));
+            }
+            const usersSnap = await getDocs(usersQuery);
+            usersSnap.forEach(async function(userDoc) {
+                await addDoc(collection(db, 'notifications'), {
+                    userId: userDoc.id,
+                    title: title || 'Broadcast',
+                    message: msg,
+                    read: false,
+                    createdAt: Timestamp.now()
+                });
+            });
+            alert('✅ Broadcast sent to ' + usersSnap.size + ' users!');
+            closeModal();
+        });
+        onUserNavigate();
+    }
+
+    // Navigation
+    const navItems = document.querySelectorAll('.nav-item');
+    for (let i = 0; i < navItems.length; i++) {
+        navItems[i].addEventListener('click', function() {
+            for (let j = 0; j < navItems.length; j++) {
+                navItems[j].classList.remove('active');
+            }
+            this.classList.add('active');
+            const sections = document.querySelectorAll('.section');
+            for (let j = 0; j < sections.length; j++) {
+                sections[j].classList.remove('active-section');
+            }
+            const tabName = this.getAttribute('data-tab');
+            document.getElementById(tabName + 'Section').classList.add('active-section');
+            loadDashboard();
+            onUserNavigate();
+        });
+    }
+
+    // Refresh button listeners
+    document.getElementById('refreshTasksBtn')?.addEventListener('click', refreshTasks);
+    document.getElementById('refreshVipBtn')?.addEventListener('click', refreshVip);
+    document.getElementById('refreshProfitBtn')?.addEventListener('click', refreshProfit);
+    document.getElementById('refreshMyBtn')?.addEventListener('click', refreshMy);
+
+    // Other Event Listeners
+    document.getElementById('supportBtn').addEventListener('click', function() {
+        showModal('Help Center', '<p>📞 WhatsApp: <strong>09118310148</strong></p><button id="chatNowBtn" style="background:#25D366; color:white; padding:12px; border:none; border-radius:30px;">Chat on WhatsApp</button>');
+        document.getElementById('chatNowBtn').addEventListener('click', function() {
+            window.open('https://wa.me/23409118310148', '_blank');
+        });
+        onUserNavigate();
+    });
+
+    document.getElementById('settingsBtnDash').addEventListener('click', function() {
+        showModal('Settings', '<button id="signOutSettingBtn" class="action-btn">🚪 Sign Out</button><button id="visitWebsiteBtn" class="action-btn">🌐 Visit Website</button>');
+        document.getElementById('signOutSettingBtn').addEventListener('click', async function() {
+            if (confirm('Sign out?')) {
+                if (unsubscribeTasks) unsubscribeTasks();
+                if (unsubscribeNotifications) unsubscribeNotifications();
+                if (unsubscribeOddTasks) unsubscribeTasks();
+                if (unsubscribeUpdates) unsubscribeUpdates();
+                await signOut(auth);
+                location.reload();
+            }
+        });
+        document.getElementById('visitWebsiteBtn').addEventListener('click', function() {
+            window.open('https://henrygolbalindustry.blogspot.com/?m=1', '_blank');
+        });
+        onUserNavigate();
+    });
+
+    document.getElementById('refreshWalletBtnDash').addEventListener('click', async function() {
+        await loadUserData();
+        showToast('💰 Wallet: ₦' + (userData?.wallet || 0));
+    });
+
+    document.getElementById('withdrawBtnDash').addEventListener('click', requestWithdrawal);
+    
+    document.getElementById('rechargeBtnDash').addEventListener('click', function() {
+        showModal('Recharge', `
+            <p><strong>💳 Send payment to:</strong></p>
+            <p><strong>HENEY KAMSI OKWUABUDIKE</strong><br>🏦 OPAY<br>🔢 9118310148</p>
+            <button id="rechargeWA" style="background:#25D366; color:white; padding:12px; border:none; border-radius:30px; margin-top:15px;">📱 Chat on WhatsApp</button>
+            <div id="rechargeAdContainer" class="ad-container" style="margin-top:15px;">
+                <div class="ad-label">Advertisement</div>
+                <div id="rechargeAdContent"></div>
+            </div>
+        `);
+        document.getElementById('rechargeWA').addEventListener('click', function() {
+            window.open('https://wa.me/23409118310148', '_blank');
+        });
+        setTimeout(() => {
+            loadAdInContainer('rechargeAdContent', '10673616', 'https://n6wxm.com/vignette.min.js');
+        }, 100);
+        onUserNavigate();
+    });
+
+    document.getElementById('adminThreeDots').addEventListener('click', enterAdmin);
+
+    document.getElementById('notificationIcon').addEventListener('click', async function() {
+        const notifSnap = await getDocs(query(collection(db, 'notifications'), where('userId', '==', currentUser?.uid), where('read', '==', false)));
+        let html = '<h3>🔔 Notifications</h3>';
+        if (notifSnap.empty) {
+            html += '<p>No new notifications</p>';
+        } else {
+            for (const docNotif of notifSnap.docs) {
+                const notif = docNotif.data();
+                html += '<div class="task-card"><b>' + (notif.title || 'Alert') + '</b><br>' + notif.message + '<br><small>' + new Date(notif.createdAt?.seconds * 1000).toLocaleString() + '</small></div>';
+                await updateDoc(docNotif.ref, { read: true });
+            }
+        }
+        document.getElementById('notificationBadge').style.display = 'none';
+        showModal('Notifications', html);
+        onUserNavigate();
+    });
+
+    // Menu Items
+    const menuItems = document.querySelectorAll('.menu-item');
+    for (let i = 0; i < menuItems.length; i++) {
+        menuItems[i].addEventListener('click', function() {
+            const menu = this.getAttribute('data-menu');
+            if (menu === 'company') {
+                showModal('Company Profile', '<h3>🏢 HENRY GLOBAL TECH INDUSTRY (HGT)</h3><p>Founded July 31, 2025 by Henry Kamsi Okwuabudike</p><p>A software development company focused on utility applications and SaaS solutions.</p><a href="https://henrygolbalindustry.blogspot.com/?m=1" target="_blank">🌐 Visit Website</a><button id="copyLinkBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">📋 Copy Link</button>');
+                document.getElementById('copyLinkBtn').addEventListener('click', function() {
+                    navigator.clipboard.writeText('https://henrygolbalindustry.blogspot.com/?m=1');
+                    alert('Copied!');
+                });
+                onUserNavigate();
+            }
+            if (menu === 'dailypost') {
+                showModal('Daily Post', '<div style="display:flex; gap:10px; margin-bottom:20px;"><button id="refTab" style="flex:1; background:#667eea; color:white; border:none; padding:12px; border-radius:30px;">👥 Referrer</button><button id="finTab" style="flex:1; background:#e2e8f0; border:none; padding:12px; border-radius:30px;">💰 Finance</button><button id="updatesTab" style="flex:1; background:#e2e8f0; border:none; padding:12px; border-radius:30px;">📢 Updates</button></div><div id="refContent">Loading...</div><div id="finContent" style="display:none;">Loading...</div><div id="updatesContent" style="display:none;">Loading...</div>');
+                
+                (async function() {
+                    if (userData && userData.referralId) {
+                        const refUsers = await getDocs(query(collection(db, 'users'), where('referredBy', '==', userData.referralId.toString())));
+                        let refHtml = '<h4>👥 People you referred:</h4>';
+                        refUsers.forEach(function(d) {
+                            refHtml += '<div class="task-card">' + d.data().email + '</div>';
+                        });
+                        if (refUsers.empty) refHtml += '<p>No referrals yet</p>';
+                        document.getElementById('refContent').innerHTML = refHtml;
+                    } else {
+                        document.getElementById('refContent').innerHTML = '<p>No referrals yet</p>';
+                    }
+                    
+                    const tasks = await getDocs(query(collection(db, 'taskRecords'), where('userId', '==', currentUser?.uid)));
+                    let finHtml = '<h4>📊 Task History:</h4>';
+                    tasks.forEach(function(d) {
+                        const t = d.data();
+                        const date = t.timestamp ? new Date(t.timestamp.seconds * 1000).toLocaleString() : 'Unknown date';
+                        const cardClass = t.correct ? 'history-card-correct' : 'history-card-incorrect';
+                        finHtml += '<div class="' + cardClass + '">';
+                        finHtml += '<b>' + (t.title || 'Task') + '</b><br>';
+                        finHtml += '💰 ₦' + t.reward + '<br>';
+                        finHtml += '📅 ' + date + '<br>';
+                        finHtml += (t.correct ? '✅ Correct' : '❌ Incorrect');
+                        finHtml += '</div>';
+                    });
+                    if (tasks.empty) finHtml += '<p>No tasks completed yet</p>';
+                    document.getElementById('finContent').innerHTML = finHtml;
+                    
+                    const updatesSnap = await getDocs(query(collection(db, 'updates'), orderBy('createdAt', 'desc')));
+                    let updatesHtml = '<h4>📢 Announcements & Updates:</h4>';
+                    updatesSnap.forEach(function(d) {
+                        const update = d.data();
+                        updatesHtml += '<div class="task-card" onclick="viewUpdate(\'' + d.id + '\')" style="cursor:pointer;">';
+                        updatesHtml += '<b>' + update.title + '</b><br>';
+                        updatesHtml += '<small>' + new Date(update.createdAt?.seconds * 1000).toLocaleString() + '</small><br>';
+                        updatesHtml += '<span>👁️ ' + (update.viewCount || 0) + ' views</span>';
+                        updatesHtml += '</div>';
+                    });
+                    if (updatesSnap.empty) updatesHtml += '<p>No updates yet</p>';
+                    document.getElementById('updatesContent').innerHTML = updatesHtml;
+                    
+                    window.viewUpdate = async function(updateId) {
+                        const updateRef = doc(db, 'updates', updateId);
+                        const updateSnap = await getDoc(updateRef);
+                        if (updateSnap.exists()) {
+                            const update = updateSnap.data();
+                            await updateDoc(updateRef, { viewCount: increment(1) });
+                            showModal('📢 ' + update.title, '<p>' + update.description + '</p><p><small>Posted: ' + new Date(update.createdAt?.seconds * 1000).toLocaleString() + '</small></p>');
+                        }
+                        onUserNavigate();
+                    };
+                })();
+                
+                document.getElementById('refTab').addEventListener('click', function() {
+                    document.getElementById('refContent').style.display = 'block';
+                    document.getElementById('finContent').style.display = 'none';
+                    document.getElementById('updatesContent').style.display = 'none';
+                    this.style.background = '#667eea';
+                    document.getElementById('finTab').style.background = '#e2e8f0';
+                    document.getElementById('updatesTab').style.background = '#e2e8f0';
+                });
+                document.getElementById('finTab').addEventListener('click', function() {
+                    document.getElementById('refContent').style.display = 'none';
+                    document.getElementById('finContent').style.display = 'block';
+                    document.getElementById('updatesContent').style.display = 'none';
+                    this.style.background = '#667eea';
+                    document.getElementById('refTab').style.background = '#e2e8f0';
+                    document.getElementById('updatesTab').style.background = '#e2e8f0';
+                });
+                document.getElementById('updatesTab').addEventListener('click', function() {
+                    document.getElementById('refContent').style.display = 'none';
+                    document.getElementById('finContent').style.display = 'none';
+                    document.getElementById('updatesContent').style.display = 'block';
+                    this.style.background = '#667eea';
+                    document.getElementById('refTab').style.background = '#e2e8f0';
+                    document.getElementById('finTab').style.background = '#e2e8f0';
+                });
+                onUserNavigate();
+            }
+            if (menu === 'survey') {
+                const vipKey = userData.vip.toLowerCase();
+                const limit = surveyLimits[vipKey] || 2;
+                const currentCount = userData.surveyCount || 0;
+                
+                if (currentCount >= limit) {
+                    showModal('Survey Limit Reached', '<p>⚠️ You have reached your daily survey limit of ' + limit + ' surveys.</p><p>Please try again tomorrow!</p>');
+                    onUserNavigate();
+                    return;
+                }
+                
+                const surveyInfo = surveyRewards[vipKey] || surveyRewards.nuclear;
+                showModal('📋 Survey', '<iframe src="https://henrygolbalindustry.blogspot.com/?m=1" style="width:100%; height:400px; border:none; border-radius:20px;"></iframe><p>⏱️ Stay for 20 seconds to earn ₦' + surveyInfo.userGets + '</p><p>💰 Reward: ₦' + surveyInfo.reward + ' | Fee: ₦' + surveyInfo.fee + '</p><p class="timer" id="surveyTimer">20 seconds left</p>');
+                
+                let surveyTime = 20;
+                let surveyCompleted = false;
+                const surveyTimerInterval = setInterval(function() {
+                    surveyTime--;
+                    const timerElem = document.getElementById('surveyTimer');
+                    if (timerElem) timerElem.innerText = surveyTime + ' seconds left';
+                    if (surveyTime <= 0 && !surveyCompleted) {
+                        clearInterval(surveyTimerInterval);
+                        surveyCompleted = true;
+                        const netEarn = surveyInfo.userGets;
+                        updateDoc(doc(db, 'users', currentUser.uid), {
+                            wallet: increment(netEarn),
+                            surveyCount: increment(1)
+                        });
+                        alert('✅ Survey complete! ₦' + netEarn + ' added to your wallet.');
+                        closeModal();
+                        loadUserData();
+                    }
+                }, 1000);
+                onUserNavigate();
+            }
+            if (menu === 'help') {
+                showModal('Help Center', '<p>📞 WhatsApp: <strong>09118310148</strong></p><button id="helpChatBtn" style="background:#25D366; color:white; padding:12px; border:none; border-radius:30px;">Chat on WhatsApp</button>');
+                document.getElementById('helpChatBtn').addEventListener('click', function() {
+                    window.open('https://wa.me/23409118310148', '_blank');
+                });
+                onUserNavigate();
+            }
+            if (menu === 'referral') {
+                showModal('Invite Newcomers', '<p><strong>🆔 Your Referral ID:</strong> ' + (userData?.referralId || 'N/A') + '</p><p><strong>🔗 Your Referral Link:</strong><br>nairatoafrica.com/' + (userData?.referralId || 'N/A') + '</p><button id="copyRefLinkBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:15px; width:100%;">📋 Copy Link</button>');
+                document.getElementById('copyRefLinkBtn').addEventListener('click', function() {
+                    navigator.clipboard.writeText('nairatoafrica.com/' + userData?.referralId);
+                    alert('Copied!');
+                });
+                onUserNavigate();
+            }
+            if (menu === 'wealth') {
+                document.querySelector('[data-tab="task"]').click();
+            }
+            if (menu === 'surprise') {
+                showModal('🎁 Surprise Code - Inbox', '<div id="surpriseCodesList">Loading codes...</div><div id="surpriseRedeemSection" style="margin-top:15px;"><input id="surpriseInput" placeholder="Enter code"><button id="redeemSurpriseBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px; margin-top:10px; width:100%;">🎁 Redeem Code</button></div>');
+                
+                (async function() {
+                    const codesSnap = await getDocs(query(collection(db, 'surpriseCodes'), where('used', '==', false)));
+                    let codesHtml = '<h4>📬 Available Codes in Inbox:</h4>';
+                    codesSnap.forEach(function(doc) {
+                        const code = doc.data();
+                        codesHtml += '<div class="task-card">🔑 Code: <strong>' + code.code + '</strong><br>💰 Reward: ₦' + code.reward + '<br>👑 VIP: ' + (code.vipLevel || 'All') + '</div>';
+                    });
+                    if (codesSnap.empty) codesHtml += '<p>No codes available</p>';
+                    document.getElementById('surpriseCodesList').innerHTML = codesHtml;
+                })();
+                
+                document.getElementById('redeemSurpriseBtn').addEventListener('click', async function() {
+                    const code = document.getElementById('surpriseInput').value;
+                    const snap = await getDocs(query(collection(db, 'surpriseCodes'), where('code', '==', code), where('used', '==', false)));
+                    if (snap.empty) { alert('❌ Invalid or already used code'); return; }
+                    const codeDoc = snap.docs[0];
+                    const codeData = codeDoc.data();
+                    if (codeData.vipLevel !== 'All' && codeData.vipLevel !== userData.vip) {
+                        alert('⚠️ This code is only for ' + codeData.vipLevel + ' users');
+                        return;
+                    }
+                    await updateDoc(doc(db, 'users', currentUser.uid), { wallet: increment(codeData.reward) });
+                    await updateDoc(codeDoc.ref, { used: true, usedBy: currentUser.uid });
+                    alert('🎉 Congratulations! You won ₦' + codeData.reward + '!');
+                    closeModal();
+                    await loadUserData();
+                });
+                onUserNavigate();
+            }
+            if (menu === 'odd') {
+                (async function() {
+                    const oddTasksSnap = await getDocs(collection(db, 'oddTasks'));
+                    let html = '<h3>⭐ Premium Tasks (VIP Only)</h3>';
+                    let hasTasks = false;
+                    oddTasksSnap.forEach(function(doc) {
+                        const task = doc.data();
+                        const taskId = doc.id;
+                        if (task.vipLevel === userData.vip && !completedOddTasks.has(taskId) && userData.vip !== 'nuclear') {
+                            hasTasks = true;
+                            html += '<div class="task-card" data-odd-id="' + taskId + '">';
+                            html += '<h4>' + escapeHtml(task.title) + '</h4>';
+                            html += '<p>' + escapeHtml(task.description) + '</p>';
+                            html += '<p>🏆 Reward: ₦' + task.reward + '</p>';
+                            html += '<p>💰 Cost: ₦' + task.cost + '</p>';
+                            html += '<p>⏱️ Timer: ' + task.timer + ' seconds</p>';
+                            html += '<button class="startOddTaskBtn" data-id="' + taskId + '" data-link="' + escapeHtml(task.link) + '" data-reward="' + task.reward + '" data-cost="' + task.cost + '" data-timer="' + task.timer + '">▶ Start Task</button>';
+                            html += '</div>';
+                        }
+                    });
+                    if (!hasTasks) {
+                        if (userData.vip === 'nuclear') {
+                            html += '<div class="upgrade-prompt"><p>🔒 Odd tasks are only for VIP members!</p><button id="upgradeToVipBtn" style="background:#667eea; color:white; padding:12px; border:none; border-radius:30px;">Upgrade Now</button></div>';
+                            setTimeout(() => {
+                                document.getElementById('upgradeToVipBtn')?.addEventListener('click', function() {
+                                    closeModal();
+                                    document.querySelector('[data-tab="vip"]').click();
+                                });
+                            }, 100);
+                        } else {
+                            html += '<p class="no-tasks">No odd tasks available for your VIP level</p>';
+                        }
+                    }
+                    showModal('⭐ Odd Tasks', html);
+                    
+                    document.querySelectorAll('.startOddTaskBtn').forEach(function(btn) {
+                        btn.addEventListener('click', function() {
+                            const taskId = btn.getAttribute('data-id');
+                            const link = btn.getAttribute('data-link');
+                            const reward = btn.getAttribute('data-reward');
+                            const cost = btn.getAttribute('data-cost');
+                            const timerSec = parseInt(btn.getAttribute('data-timer'));
+                            
+                            if (confirm('💰 Do you confirm to pay ₦' + cost + ' to perform this task?')) {
+                                startOddTask(taskId, link, reward, cost, timerSec);
+                            }
+                        });
+                    });
+                })();
+                onUserNavigate();
+            }
+        });
+    }
+    
+    async function startOddTask(taskId, link, reward, cost, timerSec) {
+        if (userData.wallet < cost) {
+            alert('⚠️ Insufficient balance to unlock this task!');
+            return;
+        }
+        
+        await updateDoc(doc(db, 'users', currentUser.uid), { wallet: increment(-cost) });
+        await loadUserData();
+        
+        let timeLeft = timerSec;
+        let taskCompleted = false;
+        
+        showModal('⭐ Odd Task', '<iframe src="' + link + '" style="width:100%; height:400px; border:none; border-radius:20px;"></iframe><p>⏱️ Time remaining: <span id="oddTaskTimer">' + timeLeft + '</span> seconds</p><p>⚠️ You must stay on this page for the full duration to earn ₦' + reward + '!</p>');
+        
+        const timerInterval = setInterval(function() {
+            timeLeft--;
+            const timerSpan = document.getElementById('oddTaskTimer');
+            if (timerSpan) timerSpan.innerText = timeLeft;
+            if (timeLeft <= 0 && !taskCompleted) {
+                clearInterval(timerInterval);
+                taskCompleted = true;
+                updateDoc(doc(db, 'users', currentUser.uid), {
+                    wallet: increment(parseInt(reward)),
+                    completedOddTasks: [...(userData.completedOddTasks || []), taskId]
+                });
+                alert('✅ Task completed! You earned ₦' + reward + '!');
+                closeModal();
+                loadUserData();
+            }
+        }, 1000);
+        
+        window.addEventListener('beforeunload', function() {
+            if (!taskCompleted && timeLeft > 0) {
+                // No payment if closed early - cost already deducted
+            }
+        });
+    }
+
+    // Swipe Carousel
+    const carouselSlides = [
+        { title: "💰 Naira to Africa", text: "The best place to earn", btn: "Join Now" },
+        { title: "🎉 Get commission", text: "Start earning today!", btn: "Get Started" },
+        { title: "👥 Invite friends", text: "Earn ₦30 per task", btn: "Invite Now" }
+    ];
+    let slideIndex = 0;
+    setInterval(function() {
+        slideIndex = (slideIndex + 1) % carouselSlides.length;
+        const card = document.getElementById('swipeCard');
+        if (card) {
+            card.innerHTML = '<h3>' + carouselSlides[slideIndex].title + '</h3><p>' + carouselSlides[slideIndex].text + '</p><button id="swipeJoinBtn">' + carouselSlides[slideIndex].btn + ' →</button>';
+            document.getElementById('swipeJoinBtn').addEventListener('click', function() {
+                document.querySelector('[data-tab="vip"]').click();
+            });
+        }
+    }, 3000);
+
+    // Rotating Notifications
+    const rotatingNotifs = ["🎉🏆 New VIP member!", "💰🏆 User earned ₦5,000!", "⭐🏆 VIP3 reached level 10!", "🎊🏆 Welcome VIP5!"];
+    let notifIndex = 0;
+    setInterval(function() {
+        notifIndex = (notifIndex + 1) % rotatingNotifs.length;
+        const notifDiv = document.getElementById('rotatingNotif');
+        if (notifDiv) notifDiv.innerText = rotatingNotifs[notifIndex];
+    }, 2000);
+
+    // Check Scheduled Tasks (run every minute)
+    async function checkScheduledTasks() {
+        const now = Timestamp.now();
+        const scheduledSnap = await getDocs(query(collection(db, 'scheduledTasks'), where('isPublished', '==', false)));
+        scheduledSnap.forEach(async function(doc) {
+            const task = doc.data();
+            if (task.scheduleDate.seconds <= now.seconds) {
+                // Publish the task
+                await addDoc(collection(db, 'tasks'), {
+                    title: task.title,
+                    reward: task.reward,
+                    vipLevel: task.vipLevel,
+                    optionA: 'Option A',
+                    optionB: 'Option B',
+                    optionC: 'Option C',
+                    optionD: 'Option D',
+                    correctAnswer: 'A',
+                    createdAt: Timestamp.now()
+                });
+                await deleteDoc(doc.ref);
+                console.log('Scheduled task published');
+            }
+        });
+    }
+    setInterval(checkScheduledTasks, 60000);
+
+    // Auth State Listener
+    onAuthStateChanged(auth, async function(user) {
+        if (user && user.emailVerified) {
+            currentUser = user;
+            await loadUserData();
+            await checkDailyBonus();
+            await checkSurveyReset();
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('dashboardContainer').style.display = 'flex';
+            await loadDashboard();
+            startNotificationListener();
+            startTaskListener();
+            startOddTaskListener();
+            startUpdatesListener();
+        } else if (user && !user.emailVerified) {
+            alert('Please verify your email before logging in.');
+            await signOut(auth);
+        } else {
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('dashboardContainer').style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>
